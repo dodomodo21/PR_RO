@@ -1,0 +1,931 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PR_RO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#eef2ff;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#64748b;
+      --primary:#2563eb;
+      --primary-dark:#1e40af;
+      --success:#16a34a;
+      --danger:#dc2626;
+      --warning:#f59e0b;
+      --border:#dbe4ff;
+      --shadow:0 12px 28px rgba(15,23,42,.08);
+      --surface:#ffffff;
+      --surface-2:#f8fbff;
+    }
+    *{box-sizing:border-box;font-family:'Cairo',sans-serif}
+    body{
+      margin:0;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, #dbeafe 0%, transparent 28%),
+        radial-gradient(circle at 90% 5%, #e0e7ff 0%, transparent 24%),
+        linear-gradient(180deg,#f6f8ff 0%, #eef3ff 100%);
+    }
+    body.dark{
+      --bg:#0b1220;
+      --card:#0f172a;
+      --surface:#111827;
+      --surface-2:#0b1220;
+      --text:#e5e7eb;
+      --muted:#94a3b8;
+      --border:#1f2a44;
+      --shadow:0 16px 34px rgba(0,0,0,.45);
+      background:linear-gradient(180deg,#020617 0%, #0b1220 100%);
+    }
+    .layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+    .side{background:linear-gradient(170deg,#0f172a 0%, #111f38 55%, #1b2f56 100%);color:#fff;padding:20px}
+    .brand{margin-bottom:20px;padding:10px 12px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.06)}
+    .brand-row{display:flex;align-items:center;gap:10px}
+    .logo-box{width:52px;height:52px;border-radius:12px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;border:1px dashed rgba(255,255,255,.35)}
+    .logo-box img{width:100%;height:100%;object-fit:cover}
+    .logo-fallback{font-weight:700}
+    .brand-title{font-size:19px;font-weight:700;line-height:1.2}
+    .brand-sub{font-size:12px;opacity:.82}
+    .logo-actions{margin-top:8px}
+    .btn-sm{padding:7px 10px;font-size:12px}
+    .nav-item{padding:12px;border-radius:10px;cursor:pointer;margin-bottom:8px}
+    .nav-item.active,.nav-item:hover{background:#1e293b}
+    .main{padding:24px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap}
+    .top h1{margin:0;font-size:28px}
+    .btn{border:0;border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:700;transition:.2s;letter-spacing:.1px}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 10px 20px rgba(15,23,42,.08)}
+    .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff}
+    .btn-success{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff}
+    .btn-muted{background:#e9eefc;color:#1e293b}
+    body.dark .btn-muted{background:#1f2a44;color:#dbeafe}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:14px;
+      box-shadow:var(--shadow);
+      transition:.2s;
+    }
+    .card:hover{transform:translateY(-1px)}
+    .stat-card .kpi{font-size:34px;font-weight:700;margin-top:8px}
+    .kpi.primary{color:var(--primary)} .kpi.warning{color:var(--warning)} .kpi.success{color:var(--success)}
+    .dashboard-grid{display:grid;grid-template-columns:1.8fr 1fr;gap:12px}
+    .recent-list{margin:0;padding:0;list-style:none}
+    .recent-item{padding:10px 0;border-bottom:1px solid var(--border)}
+    .recent-item:last-child{border-bottom:0}
+    .recent-title{font-weight:700;font-size:14px}
+    .recent-meta{font-size:12px;color:var(--muted)}
+    .quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .quick-btn{padding:12px;border-radius:10px;border:1px dashed #cbd5e1;background:#f8fafc;cursor:pointer;font-weight:700;font-size:13px}
+    .quick-btn:hover{background:#eef4ff;border-color:#93c5fd}
+    .calendar-card{background:linear-gradient(145deg,#2563eb,#1d4ed8);color:#fff;text-align:center}
+    .calendar-day{font-size:48px;font-weight:700;line-height:1}
+    .calendar-month{font-size:16px;opacity:.92}
+    .calendar-year{font-size:13px;opacity:.8}
+    .table-wrap{overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:11px;border-bottom:1px solid var(--border);text-align:right}
+    th{background:var(--surface-2);font-size:13px}
+    tr:hover td{background:var(--surface-2)}
+    .page{display:none}.page.active{display:block}
+    .badge{padding:4px 8px;border-radius:999px;background:#eef2ff;font-size:12px}
+    .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+    .modal-bg.show{display:flex}
+    .modal{background:#fff;border-radius:16px;max-width:760px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 30px 70px rgba(2,6,23,.28)}
+    .modal-h,.modal-f{padding:14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+    .modal-f{border-bottom:0;border-top:1px solid var(--border)}
+    .modal-b{padding:14px}
+    .fg{margin-bottom:10px}.fg label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+    .fg input,.fg select,.fg textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:12px;transition:.2s}
+    .fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:#93c5fd;box-shadow:0 0 0 3px rgba(147,197,253,.28)}
+    .note{color:var(--muted);font-size:13px}
+    .doc-table td,.doc-table th{border:1px solid var(--border)}
+    .doc-table td[contenteditable="true"]{background:#fff}
+    .toast{position:fixed;left:16px;top:16px;background:#fff;border:1px solid var(--border);border-right:4px solid var(--primary);padding:10px 12px;border-radius:10px;display:none;z-index:30}
+    body.dark .toast{background:#111827;color:#e5e7eb}
+    .toast.show{display:block}
+    .security-pill{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff}
+    .icon{width:16px;height:16px;vertical-align:-2px;fill:currentColor}
+    .icon-md{width:18px;height:18px}
+    .nav-item{display:flex;align-items:center;gap:8px}
+    .btn .icon{margin-left:4px}
+    .theme-chip{padding:10px;border:1px solid var(--border);border-radius:12px;cursor:pointer;background:var(--surface-2);font-weight:700}
+    .theme-chip.active{outline:2px solid #93c5fd;border-color:#60a5fa}
+    .lock-overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:90;background:radial-gradient(circle at 20% 20%,#1e3a8a 0%,#0f172a 42%,#020617 100%)}
+    .lock-overlay.show{display:flex}
+    .lock-card{width:min(92vw,460px);background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:22px;color:#fff;box-shadow:0 28px 60px rgba(2,6,23,.45)}
+    .lock-title{margin:0 0 8px 0;font-size:24px}
+    .lock-sub{opacity:.86;font-size:13px;margin-bottom:14px}
+    .lock-input{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff}
+    .lock-input::placeholder{color:#dbeafe}
+    .lock-actions{margin-top:12px;display:flex;gap:8px}
+    @media (max-width:1000px){.dashboard-grid{grid-template-columns:1fr}}
+    @media (max-width:900px){.layout{grid-template-columns:1fr}.side{position:sticky;top:0;z-index:5}}
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute;left:-9999px;overflow:hidden" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3 3 10v11h6v-7h6v7h6V10z"/></symbol>
+    <symbol id="i-req" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM7 8h10v2H7zm0 4h10v2H7zm0 4h6v2H7z"/></symbol>
+    <symbol id="i-task" viewBox="0 0 24 24"><path d="m9 16-4-4 1.4-1.4L9 13.2l8.6-8.6L19 6z"/></symbol>
+    <symbol id="i-meet" viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3v18H4V4zM6 9h12V6H6zm0 3h5v5H6z"/></symbol>
+    <symbol id="i-contact" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 3.5V8h4.5zM8 12h8v2H8zm0 4h8v2H8z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9h14v-9a2 2 0 0 0-2-2zM10 7a2 2 0 1 1 4 0v2h-4z"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 1 1-9-9z"/></symbol>
+  </svg>
+  <div class="layout">
+    <aside class="side">
+      <div class="brand">
+        <div class="brand-row">
+          <label class="logo-box" for="logoInput" title="اضغط لتغيير الشعار">
+            <img id="brandLogo" alt="Logo" style="display:none" />
+            <span id="logoFallback" class="logo-fallback">RO</span>
+          </label>
+          <div>
+            <div class="brand-title">PR_RO</div>
+            <div class="brand-sub">منصة إدارة ومتابعة</div>
+          </div>
+        </div>
+        <div class="logo-actions">
+          <button class="btn btn-muted btn-sm" onclick="document.getElementById('logoInput').click()">تغيير الشعار</button>
+          <input id="logoInput" type="file" accept="image/*" style="display:none" onchange="handleLogoUpload(event)">
+        </div>
+      </div>
+      <div class="nav-item active" data-page="dashboard"><svg class="icon"><use href="#i-home"/></svg>لوحة التحكم</div>
+      <div class="nav-item" data-page="requests"><svg class="icon"><use href="#i-req"/></svg>الطلبات</div>
+      <div class="nav-item" data-page="tasks"><svg class="icon"><use href="#i-task"/></svg>المهام</div>
+      <div class="nav-item" data-page="meetings"><svg class="icon"><use href="#i-meet"/></svg>الاجتماعات</div>
+      <div class="nav-item" data-page="contacts"><svg class="icon"><use href="#i-contact"/></svg>جهات الاتصال</div>
+      <div class="nav-item" data-page="reports"><svg class="icon"><use href="#i-report"/></svg>التقارير</div>
+    </aside>
+
+    <main class="main">
+      <div class="top">
+        <h1 id="pageTitle">لوحة التحكم</h1>
+        <div class="actions">
+          <button class="btn btn-muted" onclick="toggleDarkMode()"><svg class="icon"><use href="#i-theme"/></svg>وضع ليلي</button>
+          <button class="btn btn-muted" onclick="openThemeModal()"><svg class="icon"><use href="#i-theme"/></svg>المظهر</button>
+          <button class="btn security-pill" onclick="openSecurityModal()"><svg class="icon"><use href="#i-lock"/></svg>الأمان</button>
+          <button class="btn btn-muted" onclick="openMergeDialog()">دمج قاعدة بيانات</button>
+          <button class="btn btn-muted" onclick="openImportDialog()">استيراد ملف</button>
+          <button class="btn btn-muted" onclick="openFileEditor()">تعديل الملف المستورد</button>
+          <button class="btn btn-primary" onclick="exportData()">تصدير البيانات</button>
+          <button class="btn btn-success" onclick="showAddModal()">إضافة جديد</button>
+        </div>
+      </div>
+      <input id="fileImportInput" type="file" accept=".pdf,.docx,.xlsx,.xls,.json,.csv,.txt" style="display:none" onchange="handleFileImport(event)">
+      <input id="mergeDbInput" type="file" accept=".json" style="display:none" onchange="handleMergeDatabase(event)">
+
+      <section id="dashboardPage" class="page active">
+        <div class="grid">
+          <div class="card stat-card"><div class="note">إجمالي الطلبات</div><div class="kpi primary" id="statRequests">0</div></div>
+          <div class="card stat-card"><div class="note">المهام النشطة</div><div class="kpi warning" id="statTasks">0</div></div>
+          <div class="card stat-card"><div class="note">اجتماعات اليوم</div><div class="kpi success" id="statMeetings">0</div></div>
+          <div class="card stat-card"><div class="note">المهام المكتملة</div><div class="kpi success" id="statCompleted">0</div></div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <h3 style="margin:0 0 10px 0">آخر الأنشطة</h3>
+            <ul class="recent-list" id="recentActivity"></ul>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="card">
+              <h3 style="margin:0 0 10px 0">إجراءات سريعة</h3>
+              <div class="quick-grid">
+                <button class="quick-btn" onclick="showAddModal('requests')">طلب جديد</button>
+                <button class="quick-btn" onclick="showAddModal('tasks')">مهمة جديدة</button>
+                <button class="quick-btn" onclick="showAddModal('meetings')">اجتماع جديد</button>
+                <button class="quick-btn" onclick="showAddModal('contacts')">جهة اتصال</button>
+              </div>
+            </div>
+            <div class="card calendar-card">
+              <div class="note" style="color:#dbeafe">تاريخ اليوم</div>
+              <div class="calendar-day" id="calendarDay">--</div>
+              <div class="calendar-month" id="calendarMonth">--</div>
+              <div class="calendar-year" id="calendarYear">----</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="requestsPage" class="page"><div class="table-wrap"><table><thead><tr><th>رقم</th><th>التاريخ</th><th>المرسل</th><th>النوع</th><th>الأولوية</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="requestsBody"></tbody></table></div></section>
+      <section id="tasksPage" class="page"><div class="table-wrap"><table><thead><tr><th>رقم</th><th>العنوان</th><th>الاستحقاق</th><th>الأولوية</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="tasksBody"></tbody></table></div></section>
+      <section id="meetingsPage" class="page"><div class="table-wrap"><table><thead><tr><th>رقم</th><th>العنوان</th><th>التاريخ/الوقت</th><th>المكان</th><th>الحضور</th><th>إجراء</th></tr></thead><tbody id="meetingsBody"></tbody></table></div></section>
+      <section id="contactsPage" class="page"><div class="table-wrap"><table><thead><tr><th>رقم</th><th>الاسم</th><th>المسمى</th><th>الجهة</th><th>البريد</th><th>الهاتف</th><th>إجراء</th></tr></thead><tbody id="contactsBody"></tbody></table></div></section>
+      <section id="reportsPage" class="page"><div class="table-wrap"><table><thead><tr><th>رقم</th><th>النوع</th><th>الفترة</th><th>التاريخ</th><th>الإعداد</th></tr></thead><tbody id="reportsBody"></tbody></table></div></section>
+    </main>
+  </div>
+
+  <div id="addModal" class="modal-bg"><div class="modal"><div class="modal-h"><h3 id="modalTitle">إضافة</h3><button class="btn" onclick="closeModal()">إغلاق</button></div><div class="modal-b" id="modalBody"></div><div class="modal-f"><button class="btn btn-primary" onclick="saveItem()">حفظ</button></div></div></div>
+
+  <div id="fileEditorModal" class="modal-bg"><div class="modal"><div class="modal-h"><h3>محرر الملف المستورد</h3><button class="btn" onclick="closeFileEditor()">إغلاق</button></div><div class="modal-b"><div class="actions" style="margin-bottom:10px"><button class="btn btn-muted" onclick="addEditorRow()">+ صف</button><button class="btn btn-primary" onclick="exportEditedFile()">تصدير الملف</button></div><div id="docEditorMeta" class="note">لا يوجد ملف مستورد.</div><div id="docEditorContainer" style="margin-top:10px"></div></div></div></div>
+  <div id="saveTargetModal" class="modal-bg">
+    <div class="modal" style="max-width:520px">
+      <div class="modal-h">
+        <h3>حفظ الملف المُصدر</h3>
+        <button class="btn" onclick="closeSaveTargetModal()">إغلاق</button>
+      </div>
+      <div class="modal-b">
+        <div class="fg">
+          <label>البند الذي تريد الحفظ تحته</label>
+          <select id="exportTargetSelect">
+            <option value="requests">الطلبات</option>
+            <option value="tasks">المهام</option>
+            <option value="meetings">الاجتماعات</option>
+            <option value="reports">التقارير</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>عنوان السجل</label>
+          <input id="exportRecordTitle" placeholder="مثال: ملف صادر للمتابعة" />
+        </div>
+        <div class="note">سيتم تصدير الملف ثم إنشاء سجل مرتبط داخل البند المختار.</div>
+      </div>
+      <div class="modal-f">
+        <button class="btn btn-primary" onclick="confirmExportWithTarget()">تأكيد وتصدير</button>
+      </div>
+    </div>
+  </div>
+  <div id="securityModal" class="modal-bg">
+    <div class="modal" style="max-width:560px">
+      <div class="modal-h">
+        <h3>إعدادات الأمان</h3>
+        <button class="btn" onclick="closeSecurityModal()">إغلاق</button>
+      </div>
+      <div class="modal-b" id="securityBody"></div>
+      <div class="modal-f">
+        <button class="btn btn-muted" onclick="lockNow()">قفل الآن</button>
+      </div>
+    </div>
+  </div>
+  <div id="themeModal" class="modal-bg">
+    <div class="modal" style="max-width:560px">
+      <div class="modal-h">
+        <h3>المظهر</h3>
+        <button class="btn" onclick="closeThemeModal()">إغلاق</button>
+      </div>
+      <div class="modal-b">
+        <div class="note" style="margin-bottom:8px">اختر نمط الألوان</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <button class="theme-chip" id="chip-default" onclick="applyThemePreset('default')">افتراضي</button>
+          <button class="theme-chip" id="chip-ocean" onclick="applyThemePreset('ocean')">أزرق احترافي</button>
+          <button class="theme-chip" id="chip-emerald" onclick="applyThemePreset('emerald')">زمردي</button>
+          <button class="theme-chip" id="chip-sunset" onclick="applyThemePreset('sunset')">غروب دافئ</button>
+        </div>
+      </div>
+      <div class="modal-f">
+        <button class="btn btn-muted" onclick="toggleDarkMode()">تبديل الوضع الليلي</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lockOverlay" class="lock-overlay">
+    <div class="lock-card">
+      <h2 class="lock-title">واجهة مقفلة</h2>
+      <div class="lock-sub">أدخل كلمة المرور لفتح النظام</div>
+      <input id="unlockPassword" type="password" class="lock-input" placeholder="كلمة المرور" />
+      <div class="lock-actions">
+        <button class="btn btn-primary" onclick="unlockInterface()">فتح الواجهة</button>
+        <button class="btn btn-muted" onclick="emergencyResetLock()">استعادة الوصول</button>
+      </div>
+      <div id="unlockError" class="note" style="color:#fecaca;margin-top:8px;display:none">كلمة المرور غير صحيحة.</div>
+      <div class="note" style="color:#bfdbfe;margin-top:6px">استخدم "استعادة الوصول" فقط إذا تعذر الفتح رغم صحة كلمة المرور.</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+
+  <script>
+    const DATA_KEY = 'pr_system_data';
+    const DATA_ENC_KEY = 'pr_system_data_enc';
+    const LOCK_META_KEY = 'pr_system_lock_meta';
+    let appData = {requests:[],tasks:[],meetings:[],contacts:[],reports:[],settings:{logoDataUrl:'',themeMode:'light',themePreset:'default'}};
+    let currentPage='dashboard', currentEditItem=null, currentEditType=null, importedDocument=null;
+    let pendingExportMeta=null;
+    let sessionPassword='';
+    let lockState={enabled:false,salt:'',iterations:250000};
+
+    const titles={dashboard:'لوحة التحكم',requests:'الطلبات',tasks:'المهام',meetings:'الاجتماعات',contacts:'جهات الاتصال',reports:'التقارير'};
+
+    const showToast=(msg)=>{const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)};
+    function defaultData(){return {requests:[],tasks:[],meetings:[],contacts:[],reports:[],settings:{logoDataUrl:'',themeMode:'light',themePreset:'default'}}}
+    function loadLockMeta(){
+      try{
+        const m=JSON.parse(localStorage.getItem(LOCK_META_KEY)||'{}');
+        const it=parseInt(m.iterations,10);
+        lockState={enabled:!!m.enabled,salt:m.salt||'',iterations:Number.isFinite(it)&&it>1000?it:250000};
+      }catch{
+        lockState={enabled:false,salt:'',iterations:250000};
+      }
+    }
+    function saveLockMeta(){localStorage.setItem(LOCK_META_KEY,JSON.stringify(lockState))}
+    function ensureDataShape(){
+      if(!appData||typeof appData!=='object') appData=defaultData();
+      if(!appData.settings) appData.settings={logoDataUrl:'',themeMode:'light',themePreset:'default'};
+      if(!appData.settings.themeMode) appData.settings.themeMode='light';
+      if(!appData.settings.themePreset) appData.settings.themePreset='default';
+      ['requests','tasks','meetings','contacts','reports'].forEach(k=>{if(!Array.isArray(appData[k])) appData[k]=[]});
+    }
+    async function saveData(){
+      ensureDataShape();
+      if(lockState.enabled){
+        if(!sessionPassword) return;
+        try{
+          const payload=await encryptObject(appData, sessionPassword, lockState.salt, lockState.iterations);
+          localStorage.setItem(DATA_ENC_KEY, JSON.stringify(payload));
+          localStorage.removeItem(DATA_KEY);
+        }catch(e){
+          console.error(e);
+          showToast('تعذر حفظ البيانات المشفرة');
+        }
+      }else{
+        localStorage.setItem(DATA_KEY,JSON.stringify(appData));
+      }
+    }
+    async function loadData(){
+      loadLockMeta();
+      if(lockState.enabled){
+        appData=defaultData();
+        ensureDataShape();
+        showLockOverlay();
+        return;
+      }
+      const s=localStorage.getItem(DATA_KEY);
+      if(s){try{appData=JSON.parse(s)}catch{appData=defaultData();}}
+      ensureDataShape();
+    }
+
+    function handleLogoUpload(event){
+      const file=event.target.files[0];
+      if(!file) return;
+      const reader=new FileReader();
+      reader.onload=()=>{
+        appData.settings.logoDataUrl=String(reader.result||'');
+        saveData();
+        renderBrandLogo();
+        showToast('تم تحديث الشعار');
+      };
+      reader.readAsDataURL(file);
+      event.target.value='';
+    }
+
+    function renderBrandLogo(){
+      const img=document.getElementById('brandLogo');
+      const fallback=document.getElementById('logoFallback');
+      if(!img || !fallback) return;
+      const logo=appData?.settings?.logoDataUrl || '';
+      if(logo){
+        img.src=logo;
+        img.style.display='block';
+        fallback.style.display='none';
+      }else{
+        img.style.display='none';
+        fallback.style.display='inline';
+      }
+    }
+
+    // ==================== Theme ====================
+    const themePresets={
+      default:{primary:'#2563eb',primaryDark:'#1e40af'},
+      ocean:{primary:'#0284c7',primaryDark:'#0c4a6e'},
+      emerald:{primary:'#059669',primaryDark:'#065f46'},
+      sunset:{primary:'#ea580c',primaryDark:'#9a3412'}
+    };
+    function applyThemeVars(preset){
+      const p=themePresets[preset] || themePresets.default;
+      document.documentElement.style.setProperty('--primary',p.primary);
+      document.documentElement.style.setProperty('--primary-dark',p.primaryDark);
+    }
+    function renderTheme(){
+      const mode=appData?.settings?.themeMode || 'light';
+      const preset=appData?.settings?.themePreset || 'default';
+      document.body.classList.toggle('dark',mode==='dark');
+      applyThemeVars(preset);
+      ['default','ocean','emerald','sunset'].forEach(k=>{
+        const chip=document.getElementById(`chip-${k}`);
+        if(chip) chip.classList.toggle('active', k===preset);
+      });
+    }
+    async function toggleDarkMode(){
+      appData.settings.themeMode=(appData.settings.themeMode==='dark'?'light':'dark');
+      renderTheme();
+      await saveData();
+    }
+    function openThemeModal(){renderTheme();document.getElementById('themeModal').classList.add('show')}
+    function closeThemeModal(){document.getElementById('themeModal').classList.remove('show')}
+    async function applyThemePreset(preset){
+      appData.settings.themePreset=preset;
+      renderTheme();
+      await saveData();
+    }
+
+    // ==================== Security / Encryption ====================
+    const enc = new TextEncoder();
+    const dec = new TextDecoder();
+    function randomBytes(len){const arr=new Uint8Array(len);crypto.getRandomValues(arr);return arr}
+    function toB64(bytes){
+      let binary='';
+      const chunk=0x8000;
+      for(let i=0;i<bytes.length;i+=chunk){
+        binary += String.fromCharCode(...bytes.subarray(i,i+chunk));
+      }
+      return btoa(binary);
+    }
+    function fromB64(b64){
+      const bin=atob(b64||'');
+      const out=new Uint8Array(bin.length);
+      for(let i=0;i<bin.length;i++) out[i]=bin.charCodeAt(i);
+      return out;
+    }
+    async function deriveKey(password,saltB64,iterations){
+      const keyMaterial=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);
+      return crypto.subtle.deriveKey(
+        {name:'PBKDF2',salt:fromB64(saltB64),iterations,hash:'SHA-256'},
+        keyMaterial,
+        {name:'AES-GCM',length:256},
+        false,
+        ['encrypt','decrypt']
+      );
+    }
+    async function encryptObject(obj,password,saltB64,iterations){
+      const iv=randomBytes(12);
+      const key=await deriveKey(password,saltB64,iterations);
+      const plain=enc.encode(JSON.stringify(obj));
+      const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,plain);
+      return {iv:toB64(iv),data:toB64(new Uint8Array(cipher)),v:1};
+    }
+    async function decryptObject(payload,password,saltB64,iterations){
+      const key=await deriveKey(password,saltB64,iterations);
+      const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:fromB64(payload.iv)},key,fromB64(payload.data));
+      return JSON.parse(dec.decode(new Uint8Array(plain)));
+    }
+    function strongPassword(pw){
+      return /^(?=(?:.*\d){2,})(?=.*[^A-Za-z0-9]).{11,}$/.test(pw);
+    }
+    function showLockOverlay(){
+      const o=document.getElementById('lockOverlay');
+      if(o) o.classList.add('show');
+      const err=document.getElementById('unlockError'); if(err) err.style.display='none';
+      const inp=document.getElementById('unlockPassword'); if(inp){inp.value=''; setTimeout(()=>inp.focus(),50);}
+    }
+    function hideLockOverlay(){const o=document.getElementById('lockOverlay'); if(o) o.classList.remove('show');}
+    async function unlockInterface(){
+      if(!lockState.enabled){hideLockOverlay();return;}
+      const pw=document.getElementById('unlockPassword').value;
+      try{
+        const payloadRaw=localStorage.getItem(DATA_ENC_KEY);
+        if(!payloadRaw){
+          const plain=localStorage.getItem(DATA_KEY);
+          if(plain){
+            lockState={enabled:false,salt:'',iterations:250000};
+            localStorage.removeItem(LOCK_META_KEY);
+            appData=JSON.parse(plain);
+            ensureDataShape();
+            hideLockOverlay();
+            renderTheme();
+            renderBrandLogo();
+            renderAll();
+            showToast('تم فتح النظام من نسخة محلية غير مشفرة');
+            return;
+          }
+          throw new Error('missing');
+        }
+        const payload=JSON.parse(payloadRaw);
+        if(!payload?.iv || !payload?.data) throw new Error('invalid_payload');
+        appData=await decryptObject(payload,pw,lockState.salt,lockState.iterations);
+        ensureDataShape();
+        sessionPassword=pw;
+        hideLockOverlay();
+        renderTheme();
+        renderBrandLogo();
+        renderAll();
+      }catch{
+        const err=document.getElementById('unlockError'); if(err) err.style.display='block';
+      }
+    }
+    function emergencyResetLock(){
+      if(!confirm('سيتم إلغاء القفل الحالي. قد تفقد آخر نسخة مشفرة غير قابلة للفك. المتابعة؟')) return;
+      const encBackup=localStorage.getItem(DATA_ENC_KEY);
+      if(encBackup){
+        localStorage.setItem(`${DATA_ENC_KEY}_backup_${Date.now()}`, encBackup);
+      }
+      localStorage.removeItem(LOCK_META_KEY);
+      localStorage.removeItem(DATA_ENC_KEY);
+      lockState={enabled:false,salt:'',iterations:250000};
+      sessionPassword='';
+      const plain=localStorage.getItem(DATA_KEY);
+      if(!plain){
+        appData=defaultData();
+        localStorage.setItem(DATA_KEY,JSON.stringify(appData));
+      }
+      hideLockOverlay();
+      loadData().then(()=>{renderTheme();renderBrandLogo();renderAll();showToast('تمت استعادة الوصول وإلغاء القفل');});
+    }
+    function lockNow(){
+      if(!lockState.enabled){showToast('القفل غير مفعل'); return;}
+      sessionPassword='';
+      closeSecurityModal();
+      showLockOverlay();
+    }
+    function openSecurityModal(){
+      const body=document.getElementById('securityBody');
+      if(!body) return;
+      if(!lockState.enabled){
+        body.innerHTML = `
+          <div class="fg"><label>كلمة مرور جديدة</label><input type="password" id="sec_new_password" placeholder="أكثر من 10 أحرف + رقمان على الأقل + رمز"></div>
+          <div class="fg"><label>تأكيد كلمة المرور</label><input type="password" id="sec_confirm_password" placeholder="أعد كتابة كلمة المرور"></div>
+          <div class="note">القفل يستخدم AES-GCM 256 مع اشتقاق PBKDF2-SHA256.</div>
+          <div style="margin-top:10px"><button class="btn btn-primary" onclick="enableInterfaceLock()">تفعيل القفل</button></div>
+        `;
+      }else{
+        body.innerHTML = `
+          <div class="note" style="margin-bottom:10px">القفل مفعل حالياً.</div>
+          <div class="fg"><label>كلمة المرور الحالية</label><input type="password" id="sec_current_password"></div>
+          <div class="fg"><label>كلمة مرور جديدة (اختياري للتغيير)</label><input type="password" id="sec_change_new_password"></div>
+          <div class="fg"><label>تأكيد كلمة المرور الجديدة</label><input type="password" id="sec_change_confirm_password"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary" onclick="changeLockPassword()">تغيير كلمة المرور</button>
+            <button class="btn" style="background:#fee2e2;color:#7f1d1d" onclick="disableInterfaceLock()">إلغاء القفل</button>
+          </div>
+        `;
+      }
+      document.getElementById('securityModal').classList.add('show');
+    }
+    function closeSecurityModal(){document.getElementById('securityModal').classList.remove('show')}
+    async function enableInterfaceLock(){
+      const pw=document.getElementById('sec_new_password')?.value||'';
+      const cf=document.getElementById('sec_confirm_password')?.value||'';
+      if(pw!==cf){showToast('تأكيد كلمة المرور غير مطابق'); return;}
+      if(!strongPassword(pw)){showToast('كلمة المرور ضعيفة: يجب أن تكون أكثر من 10 أحرف وتحتوي رقمين ورمزًا على الأقل'); return;}
+      const next={enabled:true,salt:toB64(randomBytes(16)),iterations:250000};
+      try{
+        const payload=await encryptObject(appData,pw,next.salt,next.iterations);
+        localStorage.setItem(DATA_ENC_KEY, JSON.stringify(payload));
+        localStorage.removeItem(DATA_KEY);
+        lockState=next;
+        saveLockMeta();
+        sessionPassword=pw;
+        closeSecurityModal();
+        showToast('تم تفعيل قفل الواجهة');
+      }catch(e){
+        console.error(e);
+        showToast('فشل تفعيل القفل');
+      }
+    }
+    async function changeLockPassword(){
+      if(!lockState.enabled) return;
+      const cur=document.getElementById('sec_current_password')?.value||'';
+      const np=document.getElementById('sec_change_new_password')?.value||'';
+      const cf=document.getElementById('sec_change_confirm_password')?.value||'';
+      if(!np){showToast('أدخل كلمة مرور جديدة'); return;}
+      if(np!==cf){showToast('تأكيد كلمة المرور الجديدة غير مطابق'); return;}
+      if(!strongPassword(np)){showToast('كلمة المرور الجديدة ضعيفة: يجب أن تكون أكثر من 10 أحرف وتحتوي رقمين ورمزًا على الأقل'); return;}
+      try{
+        const payload=JSON.parse(localStorage.getItem(DATA_ENC_KEY)||'{}');
+        const decrypted=await decryptObject(payload,cur,lockState.salt,lockState.iterations);
+        appData=decrypted; ensureDataShape();
+        const newSalt=toB64(randomBytes(16));
+        const newPayload=await encryptObject(appData,np,newSalt,lockState.iterations);
+        localStorage.setItem(DATA_ENC_KEY, JSON.stringify(newPayload));
+        lockState.salt=newSalt;
+        saveLockMeta();
+        sessionPassword=np;
+        closeSecurityModal();
+        showToast('تم تغيير كلمة المرور');
+      }catch{
+        showToast('كلمة المرور الحالية غير صحيحة');
+      }
+    }
+    async function disableInterfaceLock(){
+      if(!lockState.enabled) return;
+      const cur=document.getElementById('sec_current_password')?.value||'';
+      try{
+        const payload=JSON.parse(localStorage.getItem(DATA_ENC_KEY)||'{}');
+        const decrypted=await decryptObject(payload,cur,lockState.salt,lockState.iterations);
+        appData=decrypted; ensureDataShape();
+        lockState={enabled:false,salt:'',iterations:250000};
+        localStorage.removeItem(LOCK_META_KEY);
+        localStorage.removeItem(DATA_ENC_KEY);
+        sessionPassword='';
+        localStorage.setItem(DATA_KEY,JSON.stringify(appData));
+        closeSecurityModal();
+        showToast('تم إلغاء القفل');
+      }catch{
+        showToast('كلمة المرور الحالية غير صحيحة');
+      }
+    }
+
+    document.querySelectorAll('.nav-item').forEach(n=>n.onclick=()=>openPage(n.dataset.page));
+    function openPage(page){currentPage=page;document.getElementById('pageTitle').textContent=titles[page];document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===page));document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(page+'Page').classList.add('active')}
+
+    function renderAll(){
+      const today=new Date().toISOString().slice(0,10);
+      document.getElementById('statRequests').textContent=appData.requests.length;
+      document.getElementById('statTasks').textContent=appData.tasks.filter(x=>x.status!=='مكتملة').length;
+      document.getElementById('statMeetings').textContent=appData.meetings.filter(x=>x.date===today).length;
+      document.getElementById('statCompleted').textContent=appData.tasks.filter(x=>x.status==='مكتملة').length;
+      renderRecentActivity();
+      updateCalendarWidget();
+      renderRequests();renderTasks();renderMeetings();renderContacts();renderReports();
+    }
+
+    function renderRecentActivity(){
+      const container=document.getElementById('recentActivity');
+      if(!container) return;
+      const feed=[
+        ...appData.requests.map(r=>({type:'طلب',title:r.sender||'طلب',meta:r.type||'',when:r.createdAt||r.date||''})),
+        ...appData.tasks.map(t=>({type:'مهمة',title:t.title||'مهمة',meta:t.status||'',when:t.createdAt||t.dueDate||''})),
+        ...appData.meetings.map(m=>({type:'اجتماع',title:m.title||'اجتماع',meta:`${m.date||''} ${m.time||''}`.trim(),when:m.createdAt||m.date||''}))
+      ];
+      feed.sort((a,b)=>new Date(b.when||0)-new Date(a.when||0));
+      const recent=feed.slice(0,6);
+      if(!recent.length){
+        container.innerHTML='<li class="recent-item"><div class="recent-meta">لا يوجد نشاط حديث</div></li>';
+        return;
+      }
+      container.innerHTML=recent.map(item=>`
+        <li class="recent-item">
+          <div class="recent-title">${item.type}: ${escapeHtml(item.title)}</div>
+          <div class="recent-meta">${escapeHtml(item.meta || 'بدون تفاصيل')}</div>
+        </li>
+      `).join('');
+    }
+
+    function updateCalendarWidget(){
+      const d=new Date();
+      const months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+      const day=document.getElementById('calendarDay');
+      const month=document.getElementById('calendarMonth');
+      const year=document.getElementById('calendarYear');
+      if(day) day.textContent=d.getDate();
+      if(month) month.textContent=months[d.getMonth()];
+      if(year) year.textContent=d.getFullYear();
+    }
+
+    function actions(type,id){return `<button class="btn btn-muted" onclick="editItem('${type}',${id})">تعديل</button> <button class="btn" style="background:#fee2e2" onclick="deleteItem('${type}',${id})">حذف</button>`}
+    function empty(col,msg){return `<tr><td colspan="${col}" class="note" style="padding:16px">${msg}</td></tr>`}
+
+    function renderRequests(){const b=document.getElementById('requestsBody');if(!appData.requests.length){b.innerHTML=empty(7,'لا توجد طلبات');return;}b.innerHTML=appData.requests.map(r=>`<tr><td>${r.id}</td><td>${r.date||''}</td><td>${r.sender||''}</td><td>${r.type||''}</td><td><span class='badge'>${r.priority||''}</span></td><td>${r.status||''}</td><td>${actions('requests',r.id)}</td></tr>`).join('')}
+    function renderTasks(){const b=document.getElementById('tasksBody');if(!appData.tasks.length){b.innerHTML=empty(6,'لا توجد مهام');return;}b.innerHTML=appData.tasks.map(t=>`<tr><td>${t.id}</td><td>${t.title||''}</td><td>${t.dueDate||''}</td><td><span class='badge'>${t.priority||''}</span></td><td>${t.status||''}</td><td>${actions('tasks',t.id)}</td></tr>`).join('')}
+    function renderMeetings(){const b=document.getElementById('meetingsBody');if(!appData.meetings.length){b.innerHTML=empty(6,'لا توجد اجتماعات');return;}b.innerHTML=appData.meetings.map(m=>`<tr><td>${m.id}</td><td>${m.title||''}</td><td>${(m.date||'')+' '+(m.time||'')}</td><td>${m.location||''}</td><td>${m.attendees||''}</td><td>${actions('meetings',m.id)}</td></tr>`).join('')}
+    function renderContacts(){const b=document.getElementById('contactsBody');if(!appData.contacts.length){b.innerHTML=empty(7,'لا توجد جهات اتصال');return;}b.innerHTML=appData.contacts.map(c=>`<tr><td>${c.id}</td><td>${c.name||''}</td><td>${c.job||''}</td><td>${c.company||''}</td><td>${c.email||''}</td><td>${c.phone||''}</td><td>${actions('contacts',c.id)}</td></tr>`).join('')}
+    function renderReports(){const b=document.getElementById('reportsBody');if(!appData.reports.length){b.innerHTML=empty(5,'لا توجد تقارير');return;}b.innerHTML=appData.reports.map(r=>`<tr><td>${r.id}</td><td>${r.type||''}</td><td>${r.period||''}</td><td>${r.date||''}</td><td>${r.preparedBy||''}</td></tr>`).join('')}
+
+    function showAddModal(type=currentPage){currentEditItem=null;currentEditType=type;document.getElementById('modalTitle').textContent='إضافة '+titles[type];document.getElementById('modalBody').innerHTML=getFormHTML(type,{});document.getElementById('addModal').classList.add('show')}
+    function editItem(type,id){const item=appData[type].find(x=>x.id===id);if(!item)return;currentEditItem=item;currentEditType=type;document.getElementById('modalTitle').textContent='تعديل '+titles[type];document.getElementById('modalBody').innerHTML=getFormHTML(type,item);document.getElementById('addModal').classList.add('show')}
+    function closeModal(){document.getElementById('addModal').classList.remove('show');currentEditItem=null;currentEditType=null}
+
+    function getFormHTML(type,item){
+      if(type==='requests')return `<div class='fg'><label>المرسل</label><input id='req_sender' value='${item.sender||''}'></div><div class='fg'><label>النوع</label><input id='req_type' value='${item.type||''}'></div><div class='fg'><label>الأولوية</label><select id='req_priority'><option>عالية</option><option selected>متوسطة</option><option>منخفضة</option></select></div><div class='fg'><label>الحالة</label><select id='req_status'><option selected>جديد</option><option>قيد المعالجة</option><option>مكتمل</option><option>مرفوض</option></select></div><div class='fg'><label>الوصف</label><textarea id='req_description'>${item.description||''}</textarea></div>`;
+      if(type==='tasks')return `<div class='fg'><label>العنوان</label><input id='task_title' value='${item.title||''}'></div><div class='fg'><label>الوصف</label><textarea id='task_description'>${item.description||''}</textarea></div><div class='fg'><label>تاريخ الاستحقاق</label><input id='task_dueDate' type='datetime-local' value='${(item.dueDate||'').replace(' ','T')}'></div><div class='fg'><label>الأولوية</label><select id='task_priority'><option>عالية</option><option selected>متوسطة</option><option>منخفضة</option></select></div><div class='fg'><label>الحالة</label><select id='task_status'><option selected>معلقة</option><option>قيد التنفيذ</option><option>مكتملة</option></select></div>`;
+      if(type==='meetings')return `<div class='fg'><label>العنوان</label><input id='meet_title' value='${item.title||''}'></div><div class='fg'><label>التاريخ</label><input id='meet_date' type='date' value='${item.date||''}'></div><div class='fg'><label>الوقت</label><input id='meet_time' type='time' value='${item.time||''}'></div><div class='fg'><label>المكان</label><input id='meet_location' value='${item.location||''}'></div><div class='fg'><label>الحضور</label><input id='meet_attendees' value='${item.attendees||''}'></div><div class='fg'><label>جدول الأعمال</label><textarea id='meet_agenda'>${item.agenda||''}</textarea></div>`;
+      return `<div class='fg'><label>الاسم</label><input id='contact_name' value='${item.name||''}'></div><div class='fg'><label>المسمى الوظيفي</label><input id='contact_job' value='${item.job||''}'></div><div class='fg'><label>الجهة</label><input id='contact_company' value='${item.company||''}'></div><div class='fg'><label>البريد الإلكتروني</label><input id='contact_email' value='${item.email||''}'></div><div class='fg'><label>الهاتف</label><input id='contact_phone' value='${item.phone||''}'></div><div class='fg'><label>ملاحظات</label><textarea id='contact_notes'>${item.notes||''}</textarea></div>`;
+    }
+
+    function saveItem(){
+      const now=new Date().toISOString();const today=now.slice(0,10);const id=currentEditItem?currentEditItem.id:Date.now();
+      let data=null;
+      if(currentEditType==='requests') data={id,date:today,sender:v('req_sender'),type:v('req_type'),priority:v('req_priority'),status:v('req_status'),description:v('req_description'),createdAt:currentEditItem?.createdAt||now};
+      if(currentEditType==='tasks') data={id,title:v('task_title'),description:v('task_description'),dueDate:(v('task_dueDate')||'').replace('T',' '),priority:v('task_priority'),status:v('task_status'),createdAt:currentEditItem?.createdAt||now};
+      if(currentEditType==='meetings') data={id,title:v('meet_title'),date:v('meet_date'),time:v('meet_time'),location:v('meet_location'),attendees:v('meet_attendees'),agenda:v('meet_agenda'),createdAt:currentEditItem?.createdAt||now};
+      if(currentEditType==='contacts') data={id,name:v('contact_name'),job:v('contact_job'),company:v('contact_company'),email:v('contact_email'),phone:v('contact_phone'),notes:v('contact_notes'),createdAt:currentEditItem?.createdAt||now};
+      if(!data)return;
+      const arr=appData[currentEditType];
+      const i=arr.findIndex(x=>x.id===id);
+      if(i>=0) arr[i]=data; else arr.push(data);
+      saveData();renderAll();closeModal();showToast('تم حفظ البيانات');
+    }
+    function v(id){const e=document.getElementById(id);return e?e.value:''}
+
+    function deleteItem(type,id){if(!confirm('هل أنت متأكد من الحذف؟'))return;appData[type]=appData[type].filter(x=>x.id!==id);saveData();renderAll();showToast('تم الحذف')}
+
+    function exportData(){const blob=new Blob([JSON.stringify(appData,null,2)],{type:'application/json'});downloadBlob(blob,`PR_RO_Export_${new Date().toISOString().slice(0,10)}.json`);showToast('تم تصدير البيانات')}
+
+    function openMergeDialog(){
+      document.getElementById('mergeDbInput').click();
+    }
+
+    async function handleMergeDatabase(event){
+      const file=event.target.files[0];
+      if(!file) return;
+      try{
+        const txt=await file.text();
+        const incoming=JSON.parse(txt);
+        const normalized=normalizeIncomingDb(incoming);
+        const summary=mergeIncomingDb(normalized);
+        saveData();
+        renderBrandLogo();
+        renderAll();
+        showToast(`تم الدمج: طلبات ${summary.requests}، مهام ${summary.tasks}، اجتماعات ${summary.meetings}، جهات ${summary.contacts}، تقارير ${summary.reports}`);
+      }catch(err){
+        console.error(err);
+        showToast('فشل دمج قاعدة البيانات: الملف غير صالح');
+      }finally{
+        event.target.value='';
+      }
+    }
+
+    function normalizeIncomingDb(raw){
+      const empty={requests:[],tasks:[],meetings:[],contacts:[],reports:[],settings:{}};
+      if(!raw || typeof raw!=='object') return empty;
+      return {
+        requests:Array.isArray(raw.requests)?raw.requests:[],
+        tasks:Array.isArray(raw.tasks)?raw.tasks:[],
+        meetings:Array.isArray(raw.meetings)?raw.meetings:[],
+        contacts:Array.isArray(raw.contacts)?raw.contacts:[],
+        reports:Array.isArray(raw.reports)?raw.reports:[],
+        settings:(raw.settings && typeof raw.settings==='object')?raw.settings:{}
+      };
+    }
+
+    function mergeIncomingDb(incoming){
+      const summary={requests:0,tasks:0,meetings:0,contacts:0,reports:0};
+      summary.requests=mergeCollection(appData.requests,incoming.requests,requestKey,'request');
+      summary.tasks=mergeCollection(appData.tasks,incoming.tasks,taskKey,'task');
+      summary.meetings=mergeCollection(appData.meetings,incoming.meetings,meetingKey,'meeting');
+      summary.contacts=mergeCollection(appData.contacts,incoming.contacts,contactKey,'contact');
+      summary.reports=mergeCollection(appData.reports,incoming.reports,reportKey,'report');
+      if(!appData.settings.logoDataUrl && incoming.settings?.logoDataUrl){
+        appData.settings.logoDataUrl=incoming.settings.logoDataUrl;
+      }
+      return summary;
+    }
+
+    function mergeCollection(target, source, keyFn, label){
+      const existing=new Set(target.map(x=>keyFn(x)));
+      let added=0;
+      source.forEach(item=>{
+        if(!item || typeof item!=='object') return;
+        const key=keyFn(item);
+        if(existing.has(key)) return;
+        const copy={...item};
+        if(copy.id==null) copy.id=Date.now()+Math.floor(Math.random()*100000);
+        existing.add(key);
+        target.push(copy);
+        added++;
+      });
+      return added;
+    }
+
+    function safe(v){return String(v||'').trim().toLowerCase()}
+    function requestKey(r){return `id:${r?.id ?? ''}|${safe(r?.date)}|${safe(r?.sender)}|${safe(r?.type)}|${safe(r?.description)}`}
+    function taskKey(t){return `id:${t?.id ?? ''}|${safe(t?.title)}|${safe(t?.dueDate)}|${safe(t?.description)}`}
+    function meetingKey(m){return `id:${m?.id ?? ''}|${safe(m?.title)}|${safe(m?.date)}|${safe(m?.time)}|${safe(m?.location)}`}
+    function contactKey(c){return `id:${c?.id ?? ''}|${safe(c?.name)}|${safe(c?.email)}|${safe(c?.phone)}`}
+    function reportKey(r){return `id:${r?.id ?? ''}|${safe(r?.type)}|${safe(r?.period)}|${safe(r?.date)}|${safe(r?.preparedBy)}`}
+
+    function checkReminders(){
+      const now=new Date();
+      appData.tasks.forEach(t=>{if(t.dueDate&&t.status!=='مكتملة'){const d=new Date(t.dueDate.replace(' ','T'));const m=(d-now)/60000;if(m>0&&m<=30&&!t.reminded){t.reminded=true;showToast(`تذكير مهمة: ${t.title}`)}}});
+      appData.meetings.forEach(mo=>{if(mo.date&&mo.time){const d=new Date(`${mo.date}T${mo.time}`);const m=(d-now)/60000;if(m>0&&m<=30&&!mo.reminded){mo.reminded=true;showToast(`تذكير اجتماع: ${mo.title}`)}}});
+      saveData();
+    }
+
+    // File import/edit/export
+    function openImportDialog(){document.getElementById('fileImportInput').click()}
+    function openFileEditor(){if(!importedDocument){showToast('يرجى استيراد ملف أولاً');return;}document.getElementById('fileEditorModal').classList.add('show')}
+    function closeFileEditor(){document.getElementById('fileEditorModal').classList.remove('show')}
+
+    async function handleFileImport(event){
+      const file=event.target.files[0]; if(!file) return;
+      try{
+        const ext=file.name.split('.').pop().toLowerCase();
+        if(ext==='xlsx'||ext==='xls') await importExcel(file);
+        else if(ext==='docx') await importDocx(file);
+        else if(ext==='pdf') await importPdf(file);
+        else if(['json','csv','txt'].includes(ext)) await importText(file);
+        else {showToast('صيغة غير مدعومة');return;}
+        renderDocumentEditor();openFileEditor();showToast(`تم استيراد: ${file.name}`);
+      }catch(e){console.error(e);showToast('فشل الاستيراد')}
+      finally{event.target.value=''}
+    }
+    async function importExcel(file){const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});const sh=wb.Sheets[wb.SheetNames[0]];const aoa=XLSX.utils.sheet_to_json(sh,{header:1,defval:''});importedDocument={name:file.name,extension:'xlsx',kind:'table',headers:(aoa[0]||[]).map(String),rows:aoa.slice(1)}}
+    async function importDocx(file){const r=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});importedDocument={name:file.name,extension:'docx',kind:'text',text:r.value||''}}
+    async function importPdf(file){const loading=pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())});const pdf=await loading.promise;let t=[];for(let p=1;p<=pdf.numPages;p++){const pg=await pdf.getPage(p);const c=await pg.getTextContent();t.push(c.items.map(i=>i.str).join(' '))}importedDocument={name:file.name,extension:'pdf',kind:'text',text:t.join('\n\n')}}
+    async function importText(file){importedDocument={name:file.name,extension:file.name.split('.').pop().toLowerCase(),kind:'text',text:await file.text()}}
+
+    function renderDocumentEditor(){
+      const meta=document.getElementById('docEditorMeta'), c=document.getElementById('docEditorContainer');
+      if(!importedDocument){meta.textContent='لا يوجد ملف مستورد.';c.innerHTML='';return;}
+      meta.textContent=`الملف: ${importedDocument.name} | النوع: ${importedDocument.extension.toUpperCase()}`;
+      if(importedDocument.kind==='table'){
+        const h=(importedDocument.headers||[]).map(x=>`<th contenteditable='true'>${escapeHtml(x)}</th>`).join('');
+        const r=(importedDocument.rows||[]).map(row=>`<tr>${row.map(x=>`<td contenteditable='true'>${escapeHtml(String(x||''))}</td>`).join('')}</tr>`).join('');
+        c.innerHTML=`<div class='table-wrap'><table class='doc-table' id='docEditorTable'><thead><tr>${h}</tr></thead><tbody>${r}</tbody></table></div>`;
+      }else{c.innerHTML=`<textarea id='docEditorText' style='width:100%;min-height:320px;border:1px solid var(--border);border-radius:10px;padding:10px'></textarea>`;document.getElementById('docEditorText').value=importedDocument.text||''}
+    }
+    function addEditorRow(){if(!importedDocument||importedDocument.kind!=='table')return;const t=document.getElementById('docEditorTable');if(!t)return;const cols=t.tHead.rows[0].cells.length;const tr=document.createElement('tr');for(let i=0;i<cols;i++){const td=document.createElement('td');td.contentEditable='true';tr.appendChild(td)}t.tBodies[0].appendChild(tr)}
+    function syncEditor(){if(!importedDocument)return;if(importedDocument.kind==='table'){const t=document.getElementById('docEditorTable');importedDocument.headers=[...t.tHead.rows[0].cells].map(c=>c.textContent.trim());importedDocument.rows=[...t.tBodies[0].rows].map(r=>[...r.cells].map(c=>c.textContent.trim()))}else{importedDocument.text=document.getElementById('docEditorText').value}}
+
+    function exportEditedFile(){
+      if(!importedDocument){showToast('لا يوجد ملف');return;}
+      syncEditor();
+      pendingExportMeta={
+        fileName: importedDocument.name || 'ملف',
+        extension: importedDocument.extension || 'txt',
+        kind: importedDocument.kind || 'text',
+        createdAt: new Date().toISOString()
+      };
+      document.getElementById('exportRecordTitle').value=`ملف مُصدر: ${pendingExportMeta.fileName}`;
+      document.getElementById('saveTargetModal').classList.add('show');
+    }
+
+    function closeSaveTargetModal(){
+      document.getElementById('saveTargetModal').classList.remove('show');
+      pendingExportMeta=null;
+    }
+
+    async function confirmExportWithTarget(){
+      if(!importedDocument || !pendingExportMeta){
+        showToast('لا يوجد ملف للتصدير');
+        return;
+      }
+      const target=document.getElementById('exportTargetSelect').value;
+      const title=document.getElementById('exportRecordTitle').value.trim() || `ملف مُصدر: ${pendingExportMeta.fileName}`;
+      try{
+        await performExportFile();
+        addExportRecordToTarget(target,title,pendingExportMeta);
+        saveData();
+        renderAll();
+        closeSaveTargetModal();
+        showToast('تم التصدير والحفظ تحت البند المختار');
+      }catch(e){
+        console.error(e);
+        showToast('فشل التصدير');
+      }
+    }
+
+    async function performExportFile(){
+      const ext=importedDocument.extension;
+      if(importedDocument.kind==='table'&&(ext==='xlsx'||ext==='xls')) return exportAsExcel();
+      if(ext==='pdf') return exportAsPdf();
+      if(ext==='docx') return exportAsDocx();
+      return exportAsText(ext);
+    }
+
+    function addExportRecordToTarget(target,title,meta){
+      const id=Date.now();
+      const today=new Date().toISOString().slice(0,10);
+      if(target==='requests'){
+        appData.requests.push({
+          id, date:today, sender:'النظام', type:'ملف مُصدر', priority:'متوسطة', status:'جديد',
+          description:`${title} (${meta.fileName})`
+        });
+        return;
+      }
+      if(target==='tasks'){
+        appData.tasks.push({
+          id, title, description:`تم تصدير الملف: ${meta.fileName}`, dueDate:`${today} 17:00`,
+          priority:'متوسطة', status:'معلقة'
+        });
+        return;
+      }
+      if(target==='meetings'){
+        appData.meetings.push({
+          id, title, date:today, time:'10:00', location:'-', attendees:'-', agenda:`مراجعة الملف: ${meta.fileName}`
+        });
+        return;
+      }
+      appData.reports.push({
+        id, type:'ملف مُصدر', period:title, date:today, preparedBy:'النظام'
+      });
+    }
+    function exportAsExcel(){const ws=XLSX.utils.aoa_to_sheet([importedDocument.headers,...importedDocument.rows]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Sheet1');XLSX.writeFile(wb,replaceExt(importedDocument.name,'xlsx'));return Promise.resolve()}
+    function exportAsPdf(){const {jsPDF}=window.jspdf;const doc=new jsPDF();const lines=doc.splitTextToSize(importedDocument.text||'',180);doc.text(lines,15,20);doc.save(replaceExt(importedDocument.name,'pdf'));return Promise.resolve()}
+    function exportAsDocx(){const paras=(importedDocument.text||'').split(/\r?\n/).map(x=>new window.docx.Paragraph(x||' '));const doc=new window.docx.Document({sections:[{children:paras}]});return window.docx.Packer.toBlob(doc).then(b=>downloadBlob(b,replaceExt(importedDocument.name,'docx')))}
+    function exportAsText(ext){downloadBlob(new Blob([importedDocument.text||''],{type:'text/plain;charset=utf-8'}),replaceExt(importedDocument.name,ext||'txt'));return Promise.resolve()}
+
+    function replaceExt(n,e){const i=n.lastIndexOf('.');return i===-1?`${n}.${e}`:`${n.slice(0,i)}.${e}`}
+    function downloadBlob(blob,name){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+    function escapeHtml(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+
+    async function initializeApp(){
+      await loadData();
+      renderTheme();
+      renderBrandLogo();
+      renderAll();
+      setInterval(checkReminders,60000);
+      const unlockInput=document.getElementById('unlockPassword');
+      if(unlockInput){
+        unlockInput.addEventListener('keydown',(e)=>{if(e.key==='Enter') unlockInterface();});
+      }
+    }
+    initializeApp();
+  </script>
+</body>
+</html>

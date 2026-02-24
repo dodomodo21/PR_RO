@@ -1,0 +1,20 @@
+{
+  "reminders": {
+    "meetings": {
+      "enabled": true,
+      "before_minutes": [30, 60, 1440]
+    },
+    "tasks": {
+      "enabled": true,
+      "before_minutes": [60, 1440]
+    },
+    "requests": {
+      "enabled": true
+    }
+  },
+  "sound": {
+    "enabled": true
+  },
+  "data_path": "C:\\Users\\ipad\\Desktop\\PR_RO\\1_Base_Data",
+  "check_interval": 300
+}
